@@ -21,8 +21,8 @@ BOLTPORT=7687
 HOST=localhost
 USERNAME=neo4j
 PASSWORD=secret
-JAVA_DRIVER_VERSION=4.0.1
-RX_VERSION=1.0.3
+JAVA_DRIVER_VERSION=6.5.0
+RX_VERSION=1.0.4
 
 # todo enterprise
 DOCKER_ID=`docker run -d -p $BOLTPORT:$BOLTPORT -v $TARGET:/repo  --env NEO4J_AUTH=$USERNAME/$PASSWORD neo4j:3.5`
@@ -54,7 +54,7 @@ sed -e "s/<BOLTPORT>/$BOLTPORT/g" -e "s/<HOST>/$HOST/g" -e "s/mUser/$USERNAME/g"
 python example.py | grep "$EXPECT" || echo "PYTHON FAIL"
 
 curl -sOL https://repo1.maven.org/maven2/org/reactivestreams/reactive-streams/${RX_VERSION}/reactive-streams-${RX_VERSION}.jar
-curl -sOL https://repo1.maven.org/maven2/org/neo4j/driver/neo4j-java-driver/${JAVA_DRIVER_VERSION}/neo4j-java-driver-${JAVA_DRIVER_VERSION}.jar
+curl -sOL https://repo1.maven.org/maven2/org/neo4j/driver/neo4j-java-driver-all/${JAVA_DRIVER_VERSION}/neo4j-java-driver-all-${JAVA_DRIVER_VERSION}.jar
 
 sed -e "s/<BOLTPORT>/$BOLTPORT/g" -e "s/<HOST>/$HOST/g" -e "s/mUser/$USERNAME/g" -e "s/s3cr3t/$PASSWORD/g" $TARGET/code/java/Example.java > Example.java
 
