@@ -19,7 +19,9 @@ public class Example {
             .withDatabase("movies")
             .build();
 
-    var cypherQuery = "MATCH (m:Movie {title:$movieTitle})<-[:ACTED_IN]-(a:Person) RETURN a.name as actorName";
+    var cypherQuery = """
+                MATCH (m:Movie {title:$movieTitle})<-[:ACTED_IN]-(a:Person)
+                RETURN a.name as actorName""";
 
     driver.executableQuery(cypherQuery)
             .withParameters(Map.of("movieTitle","The Matrix"))
